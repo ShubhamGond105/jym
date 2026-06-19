@@ -1,0 +1,674 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PZ FITNESS | Transform Your Body</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Oswald:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#131313",
+                    "on-primary-fixed-variant": "#434b00",
+                    "primary": "#ffffff",
+                    "tertiary-fixed-dim": "#aaccd3",
+                    "on-secondary-fixed-variant": "#8a1d00",
+                    "premium-gold": "#C9A84C",
+                    "on-surface": "#e5e2e1",
+                    "on-secondary-container": "#560e00",
+                    "on-tertiary-fixed": "#001f24",
+                    "inverse-primary": "#5a6400",
+                    "primary-fixed-dim": "#bed100",
+                    "surface-variant": "#353534",
+                    "primary-fixed": "#e8ff00",
+                    "on-error": "#690005",
+                    "on-primary": "#1a1e00",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-bright": "#3a3939",
+                    "on-secondary": "#621100",
+                    "tertiary": "#ffffff",
+                    "background": "#131313",
+                    "secondary-fixed": "#ffdad2",
+                    "surface": "#131313",
+                    "surface-container-low": "#1c1b1b",
+                    "inverse-on-surface": "#313030",
+                    "on-tertiary": "#13353b",
+                    "surface-secondary": "#111111",
+                    "status-success": "#3888FF",
+                    "tertiary-container": "#c6e9f0",
+                    "inverse-surface": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "secondary": "#ffb4a2",
+                    "surface-container-highest": "#353534",
+                    "on-surface-variant": "#c7c9ab",
+                    "secondary-fixed-dim": "#ffb4a2",
+                    "on-primary-container": "#606a00",
+                    "outline-variant": "#464832",
+                    "surface-card": "#1A1A1A",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#c6e9f0",
+                    "on-secondary-fixed": "#3c0700",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-container": "#ff562c",
+                    "on-background": "#e5e2e1",
+                    "surface-tint": "#e8ff00",
+                    "error": "#ffb4ab",
+                    "surface-base": "#0A0A0A",
+                    "primary-container": "#e8ff00",
+                    "on-tertiary-fixed-variant": "#2b4c51",
+                    "on-tertiary-container": "#496a70",
+                    "surface-container": "#201f1f",
+                    "outline": "#919378",
+                    "on-primary-fixed": "#1a1e00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "unit": "4px",
+                    "section-gap": "128px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-main": ["Oswald"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Bebas Neue"],
+                    "headline-sub": ["Oswald"],
+                    "display-lg-mobile": ["Bebas Neue"],
+                    "caption": ["Inter"],
+                    "label-bold": ["Oswald"],
+                    "display-xl": ["Bebas Neue"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-main": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["80px", {"lineHeight": "80px", "fontWeight": "400"}],
+                    "headline-sub": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "display-lg-mobile": ["48px", {"lineHeight": "48px", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-xl": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .diagonal-cut-bottom { clip-path: polygon(0 0, 100% 0, 100% 92%, 0% 100%); }
+        .diagonal-cut-top { clip-path: polygon(0 8%, 100% 0, 100% 100%, 0% 100%); }
+        .diagonal-both { clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); }
+        .glass { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .neon-glow:hover { box-shadow: 0 0 20px rgba(232, 255, 0, 0.3); }
+        .marquee { animation: marquee 30s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .transition-all { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-item.active .accordion-content { max-height: 200px; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        @keyframes pulse-whatsapp { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); } 70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+        .animate-pulse-whatsapp { animation: pulse-whatsapp 2s infinite; }
+        .animate-marquee-fast { animation: marquee-fast 15s linear infinite; }
+        @keyframes marquee-fast { 0% { transform: translateX(0); } 100% { transform: translateX(-33.33%); } }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-xl border-b border-primary-fixed/20 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-full">
+<div class="font-display-lg text-3xl md:text-5xl text-primary tracking-tighter">PZ FITNESS</div>
+<div class="hidden lg:flex gap-10 items-center">
+<a class="font-headline-sub text-lg tracking-widest text-primary-fixed" href="#">PROGRAMS</a>
+<a class="font-headline-sub text-lg tracking-widest text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">SCHEDULE</a>
+<a class="font-headline-sub text-lg tracking-widest text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">TRAINERS</a>
+<a class="font-headline-sub text-lg tracking-widest text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">PRICING</a>
+<a class="font-headline-sub text-lg tracking-widest text-on-surface-variant hover:text-primary-fixed transition-colors" href="#">CONTACT</a>
+</div>
+<button class="bg-primary-fixed text-on-primary font-display-lg text-xl px-8 py-2 hover:bg-white transition-colors">JOIN NOW</button>
+</nav>
+<!-- Hero Section -->
+<header class="relative h-screen w-full flex items-center overflow-hidden diagonal-cut-bottom">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent z-10"></div>
+<img alt="Hero background" class="w-full h-full object-cover" src="https://i.pinimg.com/736x/e0/15/b3/e015b36076ea36849149c5bab9147a54.jpg">
+</div>
+<div class="relative z-20 px-margin-mobile md:px-margin-desktop mt-12">
+<h1 class="font-display-xl text-7xl md:text-[140px] text-primary leading-[0.85] uppercase max-w-5xl">
+            TRANSFORM<br><span class="text-primary-fixed">YOUR BODY.</span>
+</h1>
+<p class="font-headline-sub text-xl md:text-2xl text-on-surface-variant mt-8 max-w-xl">Gorakhpur's premier fitness destination. Engineered for elite performance.</p>
+<div class="flex flex-wrap gap-8 mt-12">
+<div class="glass p-6 min-w-[180px]">
+<div class="font-display-lg text-primary text-5xl">247</div>
+<div class="font-label-bold text-on-surface-variant tracking-widest">ACTIVE MEMBERS</div>
+</div>
+<div class="glass p-6 min-w-[180px]">
+<div class="font-display-lg text-primary-fixed text-5xl" id="countdown">13:41</div>
+<div class="font-label-bold text-on-surface-variant tracking-widest">DEAL ENDS IN</div>
+</div>
+</div>
+<button class="mt-12 bg-primary-fixed text-on-primary px-12 py-5 font-display-lg text-3xl tracking-widest hover:bg-white transition-colors uppercase">
+            Start Your Journey
+        </button>
+</div>
+<!-- Marquee -->
+<div class="absolute bottom-20 w-full overflow-hidden bg-primary-fixed/5 py-4 border-y border-primary-fixed/10">
+<div class="marquee flex whitespace-nowrap gap-12 font-display-lg text-primary-fixed/30 text-5xl items-center uppercase">
+<span class="">Strength</span> <span class="">·</span> <span class="">HIIT</span> <span class="">·</span> <span class="">Yoga</span> <span class="">·</span> <span class="">Cardio</span> <span class="">·</span> <span class="">Zumba</span> <span class="">·</span> <span class="">Crossfit</span> <span class="">·</span> <span class="">MMA</span> <span class="">·</span>
+<span class="">Strength</span> <span class="">·</span> <span class="">HIIT</span> <span class="">·</span> <span class="">Yoga</span> <span class="">·</span> <span class="">Cardio</span> <span class="">·</span> <span class="">Zumba</span> <span class="">·</span> <span class="">Crossfit</span> <span class="">·</span> <span class="">MMA</span>
+</div>
+</div>
+</header>
+<!-- Stats Bar -->
+<section class="bg-surface-container-high py-20 relative z-30 -mt-16">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="text-center">
+<div class="font-display-lg text-primary text-6xl md:text-8xl" data-count="5000">5000+</div>
+<div class="font-label-bold text-on-surface-variant tracking-widest">MEMBERS</div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-primary text-6xl md:text-8xl" data-count="15">15+</div>
+<div class="font-label-bold text-on-surface-variant tracking-widest">TRAINERS</div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-primary text-6xl md:text-8xl" data-count="12000">12000+</div>
+<div class="font-label-bold text-on-surface-variant tracking-widest">SQ FT AREA</div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-primary text-6xl md:text-8xl" data-count="24">24+</div>
+<div class="font-label-bold text-on-surface-variant tracking-widest">SUPPORT</div>
+</div>
+</div>
+</section>
+<!-- Programs -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-8">
+<h2 class="font-display-lg text-primary text-7xl md:text-9xl uppercase leading-none">Our<br><span class="text-primary-fixed">Programs</span></h2>
+<p class="font-body-lg text-on-surface-variant max-w-sm">Specialized training modules tailored for maximum physiological impact and elite results.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Program Card 1 -->
+<div class="group relative bg-surface-card border border-white/5 overflow-hidden transition-all duration-500 hover:-translate-y-4">
+<div class="h-80 overflow-hidden relative">
+<div class="absolute inset-0 bg-primary-fixed/10 opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+<img alt="Strength Lab" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5zsq5_epYrCAYmm5qcwtwliLJg96MHNBAdyiypixY_FTiaz67jYrXUwcjE_LgMi4IRH_0YOHdX7zvLcADpPzLC8P8WMmXyNDb8cyKKNU4HOrHivJCwq4vHG9Ewe6hEqXalZyRsqvHBKFKJVDtmSft6HTMGmbPXmbfwrfHIdENt-OH1BViqEEnaFKjsmy8OibOxnuVMT2-zRVLO1Z15Lwmc6ZpWyU71ClvZV7OFari6FZrhBlvnfjCz8voDG1n3rtxunqBZ8kkqg">
+<div class="absolute top-4 right-4 bg-primary-fixed text-on-primary px-3 py-1 font-label-bold text-xs uppercase z-20">Intense</div>
+</div>
+<div class="p-8">
+<h3 class="font-display-lg text-4xl text-primary group-hover:text-primary-fixed transition-colors">STRENGTH LAB</h3>
+<p class="font-body-md text-on-surface-variant mt-4">Elite powerlifting and bodybuilding circuits.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-surface-card border border-white/5 overflow-hidden transition-all duration-500 hover:-translate-y-4">
+<div class="h-80 overflow-hidden relative">
+<img alt="Ignite HIIT" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxq3dnPj-qYV9GpDQIZO83P-0IWbIroG83Z1gmzvK6Sph9FHEJAYSvN6CwvgBOxORLu1fc7sm0V66MX-86G1nOiw1zBevpFHmUY48eP_1Cbosh8LOz-lP0HiWNJ6jB1TbMWMgFm_rRD2r9GBoLKQQXzS-B6OAo7IvR-4AlhUee1fPuZChOTAZitwO2lF3-XSi8AZ2lZiR-KuUShIbSJjMPbIEkZpfmxMTjKNXI6JfQogaUtkWGiag9IpbL70WFV9i7O9UGX1-HcA">
+</div>
+<div class="p-8">
+<h3 class="font-display-lg text-4xl text-primary group-hover:text-primary-fixed transition-colors">IGNITE HIIT</h3>
+<p class="font-body-md text-on-surface-variant mt-4">High-octane metabolic conditioning.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-surface-card border border-white/5 overflow-hidden transition-all duration-500 hover:-translate-y-4">
+<div class="h-80 overflow-hidden relative">
+<img alt="Zen Yoga" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRfMQGVdLSC7s_J7SJsg4LJMmCf-mFsiX5mKd7aHEGPBGgLJmAYPJDDgMonxRRLL5abftvT8NwQUgSB85qjJZBqTdTqLDz_Xp_KIUwJtnB_LyENTLOZhcmcprso5WjFvdKVh7aID2YV_zp1YCyfrw1H_BKrFbKM4ntnbdkeEjlcpuI3ZjaqsZDgN_8WxkbLsX8X4mClJ5L-GPwuqkKbTlfE8EPl_XBR-ITO0dpwictRs2szweQIujFRrx0IXZEO1QG53dMvuUY_A">
+</div>
+<div class="p-8">
+<h3 class="font-display-lg text-4xl text-primary group-hover:text-primary-fixed transition-colors">ZEN YOGA</h3>
+<p class="font-body-md text-on-surface-variant mt-4">Fluid movement for mind and body.</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative bg-surface-card border border-white/5 overflow-hidden transition-all duration-500 hover:-translate-y-4">
+<div class="h-80 overflow-hidden relative">
+<img alt="Velocity Cycle" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl9yIDU779urkSM06pe-x6xiE5jtQ319TB_in7-j6XOzIJWDNEXJCfcvL3BOMsw0fYrdPO69FSTb2jAj9uzppCbHZUHbMw9dAQQxqga6ejNq4L5EA5X4Vjb_6KmkptM6zoN6eeDDJ72rvSP_JnWU2xIDPRJRVGrKquetpGKkQgZVu3mIKJx2aw1y6kvc5FG8_BDEcT9jb57JFqufCJQFOHdz8TNYpmlMQ4_XObWaRq5XUPnNdAcP1hFkjz7gfEqUfOp4BN4pzfYg">
+</div>
+<div class="p-8">
+<h3 class="font-display-lg text-4xl text-primary group-hover:text-primary-fixed transition-colors">VELOCITY CYCLE</h3>
+<p class="font-body-md text-on-surface-variant mt-4">Rhythm-based cardio endurance.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- BMI Calculator -->
+<section class="bg-primary-fixed text-on-primary py-24 diagonal-both relative overflow-hidden">
+<div class="max-w-4xl mx-auto px-margin-mobile relative z-10">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-6xl md:text-8xl uppercase mb-4">CHECK YOUR PROGRESS</h2>
+<p class="font-label-bold tracking-widest opacity-70">SCIENTIFIC BMI CALCULATOR</p>
+</div>
+<div class="bg-black/10 p-8 md:p-16 backdrop-blur-md border border-white/10 rounded-xl grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div>
+<label class="font-headline-sub text-xl block mb-2 opacity-80 uppercase">Height (cm)</label>
+<input class="w-full bg-transparent border-b-2 border-on-primary focus:outline-none py-3 text-4xl font-display-lg" id="bmi-height" placeholder="175" type="number">
+</div>
+<div>
+<label class="font-headline-sub text-xl block mb-2 opacity-80 uppercase">Weight (kg)</label>
+<input class="w-full bg-transparent border-b-2 border-on-primary focus:outline-none py-3 text-4xl font-display-lg" id="bmi-weight" placeholder="70" type="number">
+</div>
+<button class="w-full bg-on-primary text-primary-fixed py-5 font-display-lg text-2xl tracking-widest hover:bg-black transition-colors uppercase" onclick="calculateBMI()">Calculate Now</button>
+</div>
+<div class="flex flex-col items-center justify-center text-center">
+<div class="w-56 h-56 rounded-full border-8 border-on-primary/20 flex flex-col items-center justify-center relative" id="bmi-result-circle">
+<span class="font-display-lg text-7xl" id="bmi-value">--</span>
+<span class="font-label-bold text-sm uppercase opacity-70" id="bmi-status">Enter Details</span>
+</div>
+<div class="mt-12 grid grid-cols-4 w-full gap-2 h-3">
+<div class="bg-blue-500/40 rounded-full"></div>
+<div class="bg-green-500/40 rounded-full"></div>
+<div class="bg-orange-500/40 rounded-full"></div>
+<div class="bg-red-500/40 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Coaches -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop">
+<h2 class="font-display-lg text-primary text-7xl md:text-9xl text-center mb-24 uppercase">THE ELITE <span class="text-primary-fixed">COACHES</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+<!-- Trainer 1 -->
+<div class="group bg-surface-card border border-white/5 relative overflow-hidden">
+<div class="aspect-[4/5]">
+<img alt="Vikram Singh" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700 object-top" src="https://lh3.googleusercontent.com/aida/AP1WRLtbO7MfGmqPxLxD49D68LWT38LMn3ksPW62iTmcAJgTFx8BDTBanFCI7N0H-DyIhYFm1b-uYKReVNyvoQfnQkMXg0dqB20o6ChuBAbTkVM1ZnINcvN1kwPiWD24fRdJf31h9pTFOw6OV2UlZrbXqflXOxJlLMUgWP4K3yrzQYvU8yJWpmJaEVjltKz77FAoIfcjY-Uy-PUzG5jpjWFTA_FDwR_LRlmbU7djwK3J48cwENMaz5hAM8mE">
+</div>
+<div class="absolute bottom-0 left-0 w-full p-10 bg-gradient-to-t from-black via-black/80 to-transparent">
+<div class="flex gap-2 mb-4">
+<span class="bg-primary-fixed text-on-primary text-[10px] font-label-bold px-3 py-1 uppercase">PRO ATHLETE</span>
+</div>
+<h3 class="font-display-lg text-4xl text-primary">VIKRAM SINGH</h3>
+<p class="font-body-md text-on-surface-variant mt-2">Functional Strength Specialist</p>
+<a class="mt-8 flex items-center gap-3 text-primary-fixed font-display-lg text-xl hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">chat</span> BOOK A SESSION
+                </a>
+</div>
+</div>
+<!-- Trainer 2 -->
+<div class="group bg-surface-card border border-white/5 relative overflow-hidden">
+<div class="aspect-[4/5]">
+<img alt="Arya Reddy" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOdmpmVtHtegT0KKCvpVD7gA7HQmXdOl2cUIgWgCZC8vkHiNIOxhmy5NAZmo5zmCqt71sigCaSoaxy_G8Y0o3SFF3Qj6yUQWqlEZjZMLCin6fJaokC2izyH-UN23ET6YjASBWPnaJ3JopREOXOfXyWPW4IGKFHEK6oBUBr6z0H8Gh3OnWlISyt3eyOHTbEKwpeuQPl8NapsuT8xoGD5exTkfyJAbop61aKdZ34rT-MLYbZku23W6DYY9Sgnbi2ixYkxCUvHkoB3g">
+</div>
+<div class="absolute bottom-0 left-0 w-full p-10 bg-gradient-to-t from-black via-black/80 to-transparent">
+<div class="flex gap-2 mb-4">
+<span class="bg-primary-fixed text-on-primary text-[10px] font-label-bold px-3 py-1 uppercase">YOGA GURU</span>
+</div>
+<h3 class="font-display-lg text-4xl text-primary">ARYA REDDY</h3>
+<p class="font-body-md text-on-surface-variant mt-2">Mobility &amp; Wellness Expert</p>
+<a class="mt-8 flex items-center gap-3 text-primary-fixed font-display-lg text-xl hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">chat</span> BOOK A SESSION
+                </a>
+</div>
+</div>
+<!-- Trainer 3 -->
+<div class="group bg-surface-card border border-white/5 relative overflow-hidden">
+<div class="aspect-[4/5]">
+<img alt="Rohit Khanna" class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj0JMV1V7uuoAtDbggF8Yh8eY1nvZSxdDTpRZVeHvGF_ckXy6nIDd4-qmkylCnVU30v-f6CFh94yI7C96VfNA0J6Dxhg4YHfqrR1L7gPN0l1rrSPX703C6HRltExtpUVxKegzAAnWmfSQNnWWGs1k6IIj2NVqoFDNc3RNusvCMHXFPU3xN7jlzZrwYd8Stability">
+</div>
+<div class="absolute bottom-0 left-0 w-full p-10 bg-gradient-to-t from-black via-black/80 to-transparent">
+<div class="flex gap-2 mb-4">
+<span class="bg-primary-fixed text-on-primary text-[10px] font-label-bold px-3 py-1 uppercase">BODYBUILDER</span>
+</div>
+<h3 class="font-display-lg text-4xl text-primary">ROHIT KHANNA</h3>
+<p class="font-body-md text-on-surface-variant mt-2">Muscle Hypertrophy Specialist</p>
+<a class="mt-8 flex items-center gap-3 text-primary-fixed font-display-lg text-xl hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">chat</span> BOOK A SESSION
+                </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Timetable -->
+<section class="bg-surface-dim py-section-gap px-margin-mobile md:px-margin-desktop diagonal-cut-top">
+<div class="max-w-7xl mx-auto">
+<h2 class="font-display-lg text-primary text-6xl md:text-8xl mb-16 uppercase">CLASS <span class="text-primary-fixed">TIMETABLE</span></h2>
+<div class="flex flex-wrap gap-3 mb-16">
+<button class="bg-primary-fixed text-on-primary font-display-lg text-xl px-10 py-3 uppercase">MON</button>
+<button class="bg-surface-container-high text-on-surface-variant font-display-lg text-xl px-10 py-3 hover:bg-surface-bright transition-colors uppercase">TUE</button>
+<button class="bg-surface-container-high text-on-surface-variant font-display-lg text-xl px-10 py-3 hover:bg-surface-bright transition-colors uppercase">WED</button>
+<button class="bg-surface-container-high text-on-surface-variant font-display-lg text-xl px-10 py-3 hover:bg-surface-bright transition-colors uppercase">THU</button>
+<button class="bg-surface-container-high text-on-surface-variant font-display-lg text-xl px-10 py-3 hover:bg-surface-bright transition-colors uppercase">FRI</button>
+<button class="bg-surface-container-high text-on-surface-variant font-display-lg text-xl px-10 py-3 hover:bg-surface-bright transition-colors uppercase">SAT</button>
+</div>
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 bg-surface-card p-8 border-l-8 border-primary-fixed items-center group hover:bg-surface-container-high transition-colors">
+<div class="font-headline-main text-2xl text-primary">06:00 AM - 07:30 AM</div>
+<div class="font-display-lg text-primary-fixed text-4xl">STRENGTH LAB</div>
+<div class="font-body-md text-on-surface-variant">Coach Vikram</div>
+<div class="md:text-right"><span class="bg-green-500/20 text-green-500 text-xs font-label-bold px-4 py-2 uppercase rounded-full">12 Spots Left</span></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 bg-surface-card p-8 border-l-8 border-white/10 items-center group hover:bg-surface-container-high transition-colors">
+<div class="font-headline-main text-2xl text-primary">08:00 AM - 09:30 AM</div>
+<div class="font-display-lg text-primary text-4xl">ZEN YOGA</div>
+<div class="font-body-md text-on-surface-variant">Coach Arya</div>
+<div class="md:text-right"><span class="bg-red-500/20 text-red-500 text-xs font-label-bold px-4 py-2 uppercase rounded-full">Class Full</span></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 bg-surface-card p-8 border-l-8 border-primary-fixed items-center group hover:bg-surface-container-high transition-colors">
+<div class="font-headline-main text-2xl text-primary">05:00 PM - 06:30 PM</div>
+<div class="font-display-lg text-primary-fixed text-4xl">IGNITE HIIT</div>
+<div class="font-body-md text-on-surface-variant">Coach Rohit</div>
+<div class="md:text-right"><span class="bg-green-500/20 text-green-500 text-xs font-label-bold px-4 py-2 uppercase rounded-full">4 Spots Left</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Results Gallery -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop">
+<h2 class="font-display-lg text-primary text-7xl md:text-9xl text-center mb-24 uppercase">REAL <span class="text-primary-fixed">RESULTS</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-2">
+<img alt="Real Results Masonry Grid" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtJ1bm7LFF59gIgj4yNvIecGWdUbCw_mfBoKiJUUTJLaIpHEgjgI5ehdCSa7C3PjYzs3Fr2nBQxhwyCk7Gjy6aRTDKVAZ39iwgSHknz481-z0qoZqIqAndhbDetnyffeMImfxIXIv8vyE5piOlTLs4GgTkrKwmFdulUFlxOi0-vVMFkffGTNtplEfpVnLS7NC4cdIenpoKhoGc9MhNicSKbpC7GUQsDf_TEpaOSAzpskV9SfOc_0a8lJw">
+</div>
+<div class="grid grid-rows-2 gap-8">
+<div class="relative group cursor-pointer overflow-hidden">
+<img alt="Transformation Result" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKr-ZPsiEX5dKqTxicUVTsGpVOTBoRd3o8HHBkPUwhNn7j8bv3F7eGlD2-1RPERY4z0X3X8SgAcTQwsVQZrmvbWxFI-4fA_2BlIwn9GRhNelpPGA8mpiaz56170Wi-NOOi5_XCLrcqhQ6pPrjhYTTuwnXFNk78Xh3RQotb5uiuQ-yYWkJSfKJf345NRGFiBns47Pje-OjGch63ieBdWsC1WEvjrYbf2Z3W3UEsc45iAIuDpv-j5Tj5CBrikjW3eSH3Q0ZKiv5lzw">
+<div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity p-8 flex flex-col justify-end">
+<h4 class="font-display-lg text-primary-fixed text-4xl">ELITE TONING</h4>
+<p class="font-body-md text-white mt-2">Personalized nutrition was the key factor.</p>
+</div>
+</div>
+<div class="relative group cursor-pointer overflow-hidden">
+<img alt="Strength Transformation" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0YtTVHtuhxXtxqUTocXFGT4ox7VugSLygiaHby3gzvHRDv07FcDoufqoh1Rp-GCMiJlpa2BQlXz5ZY3zMc8Zx8fsoBJYRwgHhXKVbrIJSFA69Ft9ufIBgNpms15Zt7WNJH91fPLAbOgZC9aLFfnJ3KkSGiy71yV8uPwazeozUEkEKKJJ9Pwl8lA5hRqOLUtGQsOEHcJ2rQWyptsbQPkdZqrHKceMhUY9eZOnIW9-4obJaac0FV90pWAUOg1x51StQAK_2uWMQYw">
+<div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity p-8 flex flex-col justify-end">
+<h4 class="font-display-lg text-primary-fixed text-4xl">STRENGTH GAINS</h4>
+<p class="font-body-md text-white mt-2">From beginner to lifting 2x bodyweight.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing -->
+<section class="bg-surface-dim py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-24">
+<h2 class="font-display-xl text-primary text-7xl md:text-9xl uppercase">MEMBERSHIP <span class="text-primary-fixed">PLANS</span></h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+<!-- Starter -->
+<div class="bg-surface-card p-12 border border-white/10 hover:border-primary-fixed transition-all group">
+<div class="font-label-bold text-on-surface-variant tracking-widest mb-8 uppercase">STARTER</div>
+<div class="font-display-lg text-primary text-7xl mb-10">₹2,499<span class="text-lg font-body-md opacity-60">/mo</span></div>
+<ul class="space-y-6 mb-16 font-body-md text-on-surface-variant">
+<li class="flex items-center gap-4"><span class="material-symbols-outlined text-primary-fixed">check_circle</span> All Gym Equipment</li>
+<li class="flex items-center gap-4"><span class="material-symbols-outlined text-primary-fixed">check_circle</span> Locker Access</li>
+<li class="flex items-center gap-4"><span class="material-symbols-outlined text-primary-fixed">check_circle</span> 1 General Assessment</li>
+<li class="opacity-20 flex items-center gap-4"><span class="material-symbols-outlined">cancel</span> Personal Training</li>
+</ul>
+<button class="w-full border-2 border-white/20 text-white py-5 font-display-lg text-2xl tracking-widest hover:border-primary-fixed hover:text-primary-fixed transition-all uppercase">Select Plan</button>
+</div>
+<!-- Pro -->
+<div class="bg-primary-fixed p-12 border-4 border-primary-fixed lg:scale-110 shadow-[0_0_60px_rgba(232,255,0,0.15)] relative z-10">
+<div class="absolute -top-5 right-8 bg-black text-primary-fixed px-6 py-2 font-label-bold text-xs uppercase tracking-widest">Most Popular</div>
+<div class="font-label-bold text-on-primary-fixed-variant tracking-widest mb-8 uppercase">PRO ATHLETE</div>
+<div class="font-display-lg text-on-primary text-7xl mb-10">₹5,999<span class="text-lg font-body-md opacity-60">/mo</span></div>
+<ul class="space-y-6 mb-16 font-body-md text-on-primary font-medium">
+<li class="flex items-center gap-4"><span class="material-symbols-outlined">check_circle</span> Unlimited Access</li>
+<li class="flex items-center gap-4"><span class="material-symbols-outlined">check_circle</span> All Group Classes</li>
+<li class="flex items-center gap-4"><span class="material-symbols-outlined">check_circle</span> Nutrition Guide</li>
+<li class="flex items-center gap-4"><span class="material-symbols-outlined">check_circle</span> 2 PT Sessions / mo</li>
+</ul>
+<button class="w-full bg-on-primary text-primary-fixed py-5 font-display-lg text-2xl tracking-widest hover:bg-black transition-all uppercase">Start 7-Day Trial</button>
+</div>
+<!-- Elite -->
+<div class="bg-surface-card p-12 border border-premium-gold/30 hover:border-premium-gold transition-all group">
+<div class="font-label-bold text-premium-gold tracking-widest mb-8 uppercase">ELITE VIP</div>
+<div class="font-display-lg text-premium-gold text-7xl mb-10">₹12,999<span class="text-lg font-body-md text-on-surface-variant opacity-60">/mo</span></div>
+<ul class="space-y-6 mb-16 font-body-md text-on-surface-variant">
+<li class="flex items-center gap-4"><span class="material-symbols-outlined text-premium-gold">star</span> Private VIP Lounge</li>
+<li class="flex items-center gap-4"><span class="material-symbols-outlined text-premium-gold">star</span> Daily PT Included</li>
+<li class="flex items-center gap-4"><span class="material-symbols-outlined text-premium-gold">star</span> Massage &amp; Recovery</li>
+<li class="flex items-center gap-4"><span class="material-symbols-outlined text-premium-gold">star</span> Laundry Service</li>
+</ul>
+<button class="w-full border-2 border-premium-gold/50 text-premium-gold py-5 font-display-lg text-2xl tracking-widest hover:bg-premium-gold hover:text-black transition-all uppercase">Go Elite</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Facility Section Improved -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+<!-- Content Left -->
+<div class="w-full lg:w-1/2 space-y-12">
+<h2 class="font-display-lg text-7xl md:text-9xl text-primary uppercase leading-tight">WORLD CLASS<br><span class="text-primary-fixed">FACILITY.</span></h2>
+<p class="font-body-lg text-on-surface-variant max-w-xl">Our Gorakhpur flagship covers 12,000 square feet of state-of-the-art Italian equipment, biometric access, and climate-controlled training zones designed for elite performance.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
+<div class="flex items-start gap-6 group">
+<div class="bg-primary-fixed/10 p-4 rounded-lg group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary-fixed group-hover:text-black">fitness_center</span>
+</div>
+<div>
+<h5 class="font-display-lg text-2xl text-primary uppercase">PANATTA LINE</h5>
+<p class="text-sm text-on-surface-variant mt-1">Elite Italian machinery for maximum muscle isolation.</p>
+</div>
+</div>
+<div class="flex items-start gap-6 group">
+<div class="bg-primary-fixed/10 p-4 rounded-lg group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary-fixed group-hover:text-black">ac_unit</span>
+</div>
+<div>
+<h5 class="font-display-lg text-2xl text-primary uppercase">HVAC ZONE</h5>
+<p class="text-sm text-on-surface-variant mt-1">Hospital-grade air filtration and 100% climate control.</p>
+</div>
+</div>
+<div class="flex items-start gap-6 group">
+<div class="bg-primary-fixed/10 p-4 rounded-lg group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary-fixed group-hover:text-black">shower</span>
+</div>
+<div>
+<h5 class="font-display-lg text-2xl text-primary uppercase">SPA &amp; STEAM</h5>
+<p class="text-sm text-on-surface-variant mt-1">Premium recovery facilities and steam chambers.</p>
+</div>
+</div>
+<div class="flex items-start gap-6 group">
+<div class="bg-primary-fixed/10 p-4 rounded-lg group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary-fixed group-hover:text-black">coffee</span>
+</div>
+<div>
+<h5 class="font-display-lg text-2xl text-primary uppercase">PROTEIN BAR</h5>
+<p class="text-sm text-on-surface-variant mt-1">Custom-made post-workout nutrition and shakes.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Image Right -->
+<div class="w-full lg:w-1/2 aspect-square relative overflow-hidden rounded-2xl group shadow-2xl">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+<img alt="Gym Interior" class="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR4VK-rgRKkGs-AZND0Ed2q6Pz75de55aYn6rP9iR_ANoR18ZJao07vN4X1ndR0xxzmfVxJWFUOl-71BtY-qRIvRGnUqAg5CCh-XlqUDGdLcfH7DW1Vq_Dur7i3K1l2iepwYqnLxig-3TVX-o26ntQ1Z_KrsvriB62ZjIUTPBEMqDsdpEHNWjw_GETOzvQTC0IcQh5MedKKYfRFR4AycBkbqfnfYvV7718FI1M_K_k-FTNbvPjoZIQe5ZqdfDoEhiYQA5QwdLcAQ">
+</div>
+</div>
+</section>
+<!-- Free Trial CTA -->
+<section class="bg-primary-fixed py-24 diagonal-both relative">
+<div class="max-w-6xl mx-auto px-margin-mobile flex flex-col lg:flex-row items-center gap-20">
+<div class="flex-1 text-center lg:text-left">
+<h2 class="font-display-xl text-on-primary text-7xl md:text-9xl leading-none mb-8 uppercase">THE FIRST<br>WEEK IS ON US.</h2>
+<p class="font-headline-sub text-2xl text-on-primary-fixed-variant uppercase">Experience the PZ Difference. No commitment, just pure results.</p>
+</div>
+<div class="flex-1 w-full max-w-lg">
+<form class="bg-black p-10 md:p-14 space-y-8 shadow-2xl rounded-sm">
+<div class="space-y-6">
+<input class="w-full bg-white/5 border-b border-white/20 p-5 text-white font-headline-sub focus:border-primary-fixed focus:outline-none transition-all placeholder:text-white/30 uppercase" placeholder="Full Name" type="text">
+<input class="w-full bg-white/5 border-b border-white/20 p-5 text-white font-headline-sub focus:border-primary-fixed focus:outline-none transition-all placeholder:text-white/30 uppercase" placeholder="Phone Number" type="tel">
+<select class="w-full bg-white/5 border-b border-white/20 p-5 text-white font-headline-sub focus:border-primary-fixed focus:outline-none transition-all appearance-none cursor-pointer uppercase">
+<option class="bg-black text-white/30">Select Goal</option>
+<option class="bg-black text-white">Weight Loss</option>
+<option class="bg-black text-white">Muscle Gain</option>
+<option class="bg-black text-white">Flexibility</option>
+</select>
+</div>
+<button class="w-full bg-primary-fixed text-on-primary py-6 font-display-lg text-3xl tracking-widest hover:bg-white transition-colors uppercase">Claim Free Pass</button>
+</form>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto">
+<h2 class="font-display-lg text-primary text-6xl md:text-8xl text-center mb-20 uppercase">FREQUENTLY ASKED <span class="text-primary-fixed">QUESTIONS</span></h2>
+<div class="space-y-6">
+<div class="accordion-item border-b border-white/10 group">
+<button class="w-full py-8 flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-display-lg text-2xl text-primary group-hover:text-primary-fixed transition-colors uppercase">What are the gym timings?</span>
+<span class="material-symbols-outlined text-primary-fixed transition-transform text-3xl">add</span>
+</button>
+<div class="accordion-content">
+<p class="pb-8 text-on-surface-variant font-body-lg">We are open from 5:00 AM to 11:00 PM Monday through Saturday. Sunday hours are 7:00 AM to 1:00 PM.</p>
+</div>
+</div>
+<div class="accordion-item border-b border-white/10 group">
+<button class="w-full py-8 flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+<span class="font-display-lg text-2xl text-primary group-hover:text-primary-fixed transition-colors uppercase">Do you provide personalized diet plans?</span>
+<span class="material-symbols-outlined text-primary-fixed transition-transform text-3xl">add</span>
+</button>
+<div class="accordion-content">
+<p class="pb-8 text-on-surface-variant font-body-lg">Yes, our Pro and Elite memberships include comprehensive nutrition guides, macro tracking assistance, and regular body composition analysis by our experts.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-dim border-t border-white/5 w-full mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 px-margin-mobile md:px-margin-desktop py-24">
+<div class="space-y-8">
+<div class="font-display-lg text-5xl text-primary tracking-tighter">PZ FITNESS</div>
+<p class="font-body-md text-on-surface-variant leading-relaxed">The final frontier of fitness in Gorakhpur. Science-backed training protocols led by elite athletes.</p>
+<div class="flex gap-6">
+<a class="w-12 h-12 border border-white/10 flex items-center justify-center hover:bg-primary-fixed hover:text-black transition-all rounded-none" href="#">IG</a>
+<a class="w-12 h-12 border border-white/10 flex items-center justify-center hover:bg-primary-fixed hover:text-black transition-all rounded-none" href="#">FB</a>
+<a class="w-12 h-12 border border-white/10 flex items-center justify-center hover:bg-primary-fixed hover:text-black transition-all rounded-none" href="#">YT</a>
+</div>
+</div>
+<div>
+<h4 class="font-display-lg text-2xl text-primary mb-10 uppercase">Quick Links</h4>
+<ul class="space-y-6 font-body-md text-on-surface-variant">
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#">Our Story</a></li>
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#">Membership Perks</a></li>
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#">Corporate Plans</a></li>
+<li class=""><a class="hover:text-primary-fixed transition-colors" href="#">Success Stories</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-display-lg text-2xl text-primary mb-10 uppercase">Locations</h4>
+<ul class="space-y-6 font-body-md text-on-surface-variant">
+<li class="">Civil Lines, Gorakhpur</li>
+<li class="">Taramandal, Gorakhpur</li>
+<li class="">Golghar (Coming Soon)</li>
+</ul>
+</div>
+<div>
+<h4 class="font-display-lg text-2xl text-primary mb-10 uppercase">Support</h4>
+<ul class="space-y-6 font-body-md text-on-surface-variant">
+<li class="">Privacy Policy</li>
+<li class="">Terms of Service</li>
+<li class="">UPI Payment Support</li>
+<li class="">WhatsApp Support</li>
+</ul>
+</div>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop py-10 border-t border-white/5 text-center font-body-md text-on-surface-variant text-xs opacity-50">
+        © 2024 PZ FITNESS GORAKHPUR. POWERED BY THE RAZOR EDGE.
+    </div>
+</footer>
+<!-- Sticky Mobile CTA -->
+<div class="fixed bottom-0 left-0 w-full z-50 md:hidden grid grid-cols-2">
+<a class="bg-black text-white py-5 text-center font-display-lg text-xl border-r border-white/10 uppercase" href="tel:+911234567890">Call Now</a>
+<a class="bg-primary-fixed text-on-primary py-5 text-center font-display-lg text-xl uppercase" href="#">Join Now</a>
+</div>
+<!-- Floating WhatsApp Improved -->
+<a class="fixed bottom-28 right-6 md:bottom-12 md:right-12 z-[60] w-20 h-20 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl animate-pulse-whatsapp transition-transform hover:scale-110 active:scale-95 group" href="https://wa.me/911234567890">
+<svg class="w-10 h-10 fill-white drop-shadow-lg" viewBox="0 0 24 24">
+<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.405.836 2.492 1.295 4.415 1.295 5.43 0 9.85-4.42 9.853-9.852.002-5.434-4.416-9.856-9.849-9.856-5.432 0-9.853 4.422-9.853 9.856 0 2.115.603 3.611 1.651 5.234l-1.085 3.96 4.048-1.061-.18-.107zm12.182-1.834c-.218-.109-1.288-.635-1.488-.708-.199-.072-.344-.109-.489.109s-.561.708-.688.853c-.126.145-.254.163-.472.054-.218-.109-.92-.339-1.751-1.08-.646-.577-1.082-1.289-1.209-1.507-.127-.218-.013-.335.096-.444.098-.098.218-.254.327-.381.109-.127.145-.218.218-.363.072-.145.036-.272-.018-.381s-.489-1.179-.67-1.615c-.177-.426-.356-.368-.489-.375-.127-.006-.272-.007-.417-.007s-.381.054-.581.272c-.2.218-.761.744-.761 1.814s.78 2.105.889 2.25c.109.145 1.535 2.343 3.719 3.284.519.224.924.359 1.24.46.521.165.994.142 1.368.086.417-.062 1.288-.526 1.47-.526.182.182.327.327.327.817 0 .49-.018.889-.018.889.018-.036.018-.036.036-.018.018 0.018z"></path>
+</svg>
+</a>
+<script>
+    // BMI Calculator Logic
+    function calculateBMI() {
+        const height = document.getElementById('bmi-height').value / 100;
+        const weight = document.getElementById('bmi-weight').value;
+        if (height > 0 && weight > 0) {
+            const bmi = (weight / (height * height)).toFixed(1);
+            const valueEl = document.getElementById('bmi-value');
+            const statusEl = document.getElementById('bmi-status');
+            const circle = document.getElementById('bmi-result-circle');
+            
+            valueEl.innerText = bmi;
+            
+            if (bmi < 18.5) { 
+                statusEl.innerText = 'Underweight'; 
+                statusEl.className = 'font-label-bold text-sm uppercase text-blue-900'; 
+            }
+            else if (bmi < 25) { 
+                statusEl.innerText = 'Optimal'; 
+                statusEl.className = 'font-label-bold text-sm uppercase text-green-900'; 
+            }
+            else if (bmi < 30) { 
+                statusEl.innerText = 'Overweight'; 
+                statusEl.className = 'font-label-bold text-sm uppercase text-orange-900'; 
+            }
+            else { 
+                statusEl.innerText = 'Obese'; 
+                statusEl.className = 'font-label-bold text-sm uppercase text-red-900'; 
+            }
+        }
+    }
+
+    // Accordion Logic
+    function toggleAccordion(btn) {
+        const item = btn.parentElement;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isActive = item.classList.contains('active');
+        
+        document.querySelectorAll('.accordion-item').forEach(i => {
+            i.classList.remove('active');
+            i.querySelector('.material-symbols-outlined').innerText = 'add';
+        });
+
+        if (!isActive) {
+            item.classList.add('active');
+            icon.innerText = 'remove';
+        }
+    }
+
+    // Countdown Timer
+    let time = 899; 
+    setInterval(() => {
+        const minutes = Math.floor(time / 60);
+        const seconds = time % 60;
+        document.getElementById('countdown').innerText = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        if (time > 0) time--;
+    }, 1000);
+
+    // Counter Animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                const countTo = parseInt(target.getAttribute('data-count'));
+                let current = 0;
+                const increment = countTo / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= countTo) {
+                        target.innerText = countTo + (target.innerText.includes('K') ? 'K+' : (target.innerText.includes('/') ? '/7' : '+'));
+                        clearInterval(timer);
+                    } else {
+                        target.innerText = Math.floor(current) + '+';
+                    }
+                }, 30);
+                observer.unobserve(target);
+            }
+        });
+    });
+
+    document.querySelectorAll('[data-count]').forEach(el => observer.observe(el));
+</script>
+
+
+</body></html>
